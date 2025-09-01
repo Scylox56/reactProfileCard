@@ -4,34 +4,40 @@ import "./index.css";
 
 const skills = [
   {
-    skill: "HTML+CSS",
+    skill: "Express.js",
     level: "intermediate",
-    color: "#d859ffff",
+    color: "#6e7681",
+    className: "express",
   },
   {
     skill: "JavaScript",
     level: "advanced",
     color: "#fde000ff",
+    className: "javascript",
   },
   {
     skill: "Web Design",
     level: "intermediate",
     color: "#C3DCAF",
+    className: "web-design",
   },
   {
     skill: "Git and GitHub",
     level: "beginner",
     color: "#E84F33",
+    className: "git",
   },
   {
     skill: "React",
     level: "advanced",
     color: "#60DAFB",
+    className: "react",
   },
   {
     skill: "Node.js",
     level: "advanced",
     color: "#FF3B00",
+    className: "nodejs",
   },
 ];
 
@@ -41,16 +47,18 @@ function App() {
       <Avatar />
       <div className="data">
         <Intro />
-        {/* Should contain one Skill component
-        for each web dev skill that you have,
-        customized with props */}
         <SkillList />
       </div>
     </div>
   );
 
   function Avatar() {
-    return <img className="avatar" src="/1.gif" alt="scylox" />;
+    return (
+      <div className="avatar-container">
+        <img className="avatar" src="/1.gif" alt="scylox" />
+        <div className="avatar-overlay"></div>
+      </div>
+    );
   }
 
   function Intro() {
@@ -59,10 +67,10 @@ function App() {
         <h1>Scylox</h1>
         <p>
           Full-stack web developer in training with a passion for crafting
-          clean, interactive, and modern applications. When I’m not deep into
-          code, you’ll usually find me exploring open-world games, diving into
+          clean, interactive, and modern applications. When I'm not deep into
+          code, you'll usually find me exploring open-world games, diving into
           thriller stories, or experimenting with new project ideas. Outside the
-          screen, I’m equally hooked on cars and motorcycles, always curious
+          screen, I'm equally hooked on cars and motorcycles, always curious
           about performance, design, and the thrill of the ride.
         </p>
       </div>
@@ -72,21 +80,26 @@ function App() {
   function SkillList() {
     return (
       <div className="skill-list">
-        {skills.map((skill) => (
-          <Skill skill={skill.skill} color={skill.color} level={skill.level} />
+        {skills.map((skill, index) => (
+          <Skill
+            key={index}
+            skill={skill.skill}
+            level={skill.level}
+            className={skill.className}
+          />
         ))}
       </div>
     );
   }
 
-  function Skill({ skill, color, level }) {
+  function Skill({ skill, level, className }) {
     return (
-      <div className="skill" style={{ backgroundColor: color }}>
-        <span>{skill}</span>
-        <span>
-          {level === "beginner" && "☀️"}
-          {level === "intermediate" && "😑"}
-          {level === "advanced" && "💀"}
+      <div className={`skill ${className}`}>
+        <span className="skill-text">{skill}</span>
+        <span className="skill-icon">
+          {level === "beginner" && "🌱"}
+          {level === "intermediate" && "⚡"}
+          {level === "advanced" && "🔥"}
         </span>
       </div>
     );

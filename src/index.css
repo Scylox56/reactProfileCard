@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap");
 
 * {
   margin: 0;
@@ -8,47 +8,270 @@
 
 body {
   font-family: "IBM Plex Mono", sans-serif;
-  background-color: #f7f7f7;
+  background: radial-gradient(
+    ellipse at top,
+    #0d1117 0%,
+    #010409 70%,
+    #000000 100%
+  );
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  margin: 0;
+  overflow-x: hidden;
 }
 
-h1 {
-  margin-bottom: 12px;
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+      circle at 20% 50%,
+      rgba(88, 166, 255, 0.05) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(139, 69, 190, 0.05) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 40% 80%,
+      rgba(248, 81, 73, 0.05) 0%,
+      transparent 50%
+    );
+  pointer-events: none;
+  z-index: -1;
 }
 
 .card {
   width: 450px;
   margin: 40px;
-  border: 4px solid #222;
+  background: rgba(13, 17, 23, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(48, 54, 61, 0.8);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(110, 118, 129, 0.1),
+    inset 0 1px 0 rgba(110, 118, 129, 0.1);
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  position: relative;
 }
 
-.card::after {
+.card:hover {
+  transform: translateY(-8px);
+  border: 1px solid rgba(88, 166, 255, 0.4);
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(88, 166, 255, 0.2),
+    0 0 32px rgba(88, 166, 255, 0.1);
+}
+
+.card::before {
   content: "";
-  display: block;
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(88, 166, 255, 0.6),
+    transparent
+  );
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.avatar-container {
+  position: relative;
+  overflow: hidden;
 }
 
 .avatar {
-  width: 100%;
+  filter: contrast(1.2) brightness(1.1) grayscale(0.1);
+  transition: all 0.4s ease;
   display: block;
+  width: 100%;
+}
+
+.avatar-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(transparent, rgba(13, 17, 23, 0.8));
+  pointer-events: none;
 }
 
 .data {
   padding: 32px;
   padding-top: 24px;
+  background: rgba(22, 27, 34, 0.6);
+  border-top: 1px solid rgba(48, 54, 61, 0.5);
+}
+
+h1 {
+  margin-bottom: 16px;
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: #f0f6fc;
+  text-shadow: 0 0 20px rgba(88, 166, 255, 0.3);
+  letter-spacing: -0.02em;
+}
+
+.data p {
+  line-height: 1.6;
+  color: #8b949e;
+  font-weight: 400;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
 }
 
 .skill-list {
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 24px;
 }
 
 .skill {
-  padding: 2px 12px;
-  border-radius: 5px;
+  padding: 6px 14px;
+  border-radius: 20px;
   display: flex;
   align-items: center;
   gap: 8px;
   font-weight: 500;
+  font-size: 0.85rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill:hover {
+  transform: translateY(-2px);
+}
+
+.skill-text {
+  font-weight: 500;
+}
+
+.skill-icon {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* Skill color variants */
+.skill.html-css {
+  background-color: rgba(139, 69, 190, 0.15);
+  border: 1px solid rgba(139, 69, 190, 0.3);
+}
+
+.skill.html-css:hover {
+  background-color: rgba(139, 69, 190, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(139, 69, 190, 0.3);
+}
+
+.skill.html-css .skill-text {
+  color: #c9a9dd;
+}
+
+.skill.javascript {
+  background-color: rgba(255, 197, 61, 0.15);
+  border: 1px solid rgba(255, 197, 61, 0.3);
+}
+
+.skill.javascript:hover {
+  background-color: rgba(255, 197, 61, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 197, 61, 0.3);
+}
+
+.skill.javascript .skill-text {
+  color: #f2cc60;
+}
+
+.skill.web-design {
+  background-color: rgba(87, 171, 90, 0.15);
+  border: 1px solid rgba(87, 171, 90, 0.3);
+}
+
+.skill.web-design:hover {
+  background-color: rgba(87, 171, 90, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(87, 171, 90, 0.3);
+}
+
+.skill.web-design .skill-text {
+  color: #adbea8;
+}
+
+.skill.git {
+  background-color: rgba(248, 81, 73, 0.15);
+  border: 1px solid rgba(248, 81, 73, 0.3);
+}
+
+.skill.git:hover {
+  background-color: rgba(248, 81, 73, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(248, 81, 73, 0.3);
+}
+
+.skill.git .skill-text {
+  color: #f85149;
+}
+
+.skill.react {
+  background-color: rgba(88, 166, 255, 0.15);
+  border: 1px solid rgba(88, 166, 255, 0.3);
+}
+
+.skill.react:hover {
+  background-color: rgba(88, 166, 255, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(88, 166, 255, 0.3);
+}
+
+.skill.react .skill-text {
+  color: #58a6ff;
+}
+
+.skill.nodejs {
+  background-color: rgba(255, 123, 114, 0.15);
+  border: 1px solid rgba(255, 123, 114, 0.3);
+}
+
+.skill.nodejs:hover {
+  background-color: rgba(255, 123, 114, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 123, 114, 0.3);
+}
+
+.skill.nodejs .skill-text {
+  color: #ff7b72;
+}
+
+.skill.express {
+  background-color: rgba(110, 118, 129, 0.15);
+  border: 1px solid rgba(110, 118, 129, 0.3);
+}
+
+.skill.express:hover {
+  background-color: rgba(110, 118, 129, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 20px rgba(110, 118, 129, 0.3);
+}
+
+.skill.express .skill-text {
+  color: #e6edf3;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
 }
